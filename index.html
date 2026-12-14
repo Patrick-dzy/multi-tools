@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- manifest 連結由 vite-plugin-pwa 於建置時自動注入 -->
+    <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=1.3.0" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.3.0" />
+    <!-- 手機版：鎖定垂直方向 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=no" />
+    <meta name="theme-color" content="#1976d2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Multi-Tools — 自製工具庫，內建多邊形繪畫與 Offset 計算工具" />
+    <title>Multi-Tools — 自製工具庫</title>
+
+    <!-- 手機版鎖定垂直方向提示（僅手機尺寸 + 橫向才觸發） -->
+    <style>.landscape-warning{z-index:99999;color:#fff;text-align:center;background:#000000d9;flex-direction:column;justify-content:center;align-items:center;padding:2rem;font-family:Roboto,sans-serif;display:none;position:fixed;inset:0}@media screen and (width<=767px) and (orientation:landscape){.landscape-warning{display:flex!important}}</style>
+
+    <!-- 離線偵測腳本（SW 註冊與更新管理已移至 src/pwa/registerPwa.ts） -->
+    <script>
+    // ── 離線偵測 ─────────────────────────────────────────────
+    function setOnlineStatus() {
+      document.documentElement.classList.toggle('online', navigator.onLine);
+      document.documentElement.classList.toggle('offline', !navigator.onLine);
+    }
+    window.addEventListener('online', setOnlineStatus);
+    window.addEventListener('offline', setOnlineStatus);
+    setOnlineStatus();
+
+    // ── 手機版鎖定垂直方向（僅手機寬度 + 橫向才觸發） ────────
+    function checkOrientation() {
+      const warning = document.getElementById('landscape-warning');
+      if (!warning) return;
+
+      // 只有手機尺寸 (<768px) 的橫向螢幕才顯示警告
+      if (window.innerWidth <= 767 && window.screen.orientation && window.screen.orientation.type.includes('landscape')) {
+        warning.style.display = 'flex';
+      } else {
+        warning.style.display = 'none';
+      }
+    }
+    window.addEventListener('orientationchange', checkOrientation);
+    window.addEventListener('resize', checkOrientation);
+    checkOrientation();
+    </script>
+  <script type="module" crossorigin src="./assets/index-BLY9_Qj3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CN3Ej7i9.css">
+<link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <!-- 橫向警告遮罩（僅手機顯示） -->
+    <div class="landscape-warning" id="landscape-warning">
+      <div style="font-size:4rem;margin-bottom:1rem;">📱</div>
+      <h2 style="margin-bottom:0.5rem;">請豎直使用</h2>
+      <p style="opacity:0.8;">此應用為手機優化設計，請將裝置轉回垂直方向。</p>
+    </div>
+
+    <noscript style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;font-size:18px;color:#f44336;">⚠️ 請開啟 JavaScript 才能使用此應用。</noscript>
+    <div id="root"></div>
+  </body>
+</html>
